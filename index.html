@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading List Manager</title>
+<style>
+body{font-family:Arial;background:#f5f3ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#7c3aed;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#ede9fe;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Reading List Manager</h1>
+<input id="title" placeholder="Book title">
+<input id="author" placeholder="Author name">
+<select id="status">
+<option value="Want to Read">Want to Read</option>
+<option value="Reading">Currently Reading</option>
+<option value="Completed">Completed</option>
+</select>
+<button id="add">Add Book</button>
+<h3 id="summary">Total Books: 0</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const title=document.getElementById("title");
+const author=document.getElementById("author");
+const status=document.getElementById("status");
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+let books=JSON.parse(localStorage.getItem("readingList")||"[]");
+
+function save(){
+localStorage.setItem("readingList",JSON.stringify(books));
+render();
+}
+function render(){
+list.innerHTML="";
+books.forEach((book,index)=>{
+const li=document.createElement("li");
+const heading=document.createElement("strong");
+heading.textContent=book.title;
+const detail=document.createElement("p");
+detail.textContent="Author: "+book.author+" | "+book.status;
+const select=document.createElement("select");
+["Want to Read","Reading","Completed"].forEach(value=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=value;
+option.selected=value===book.status;
+select.append(option);
+});
+select.onchange=()=>{
+books[index].status=select.value;
+save();
+};
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+books.splice(index,1);
+save();
+};
+li.append(heading,detail,select,del);
+list.append(li);
+});
+summary.textContent="Total Books: "+books.length+
+" | Completed: "+books.filter(b=>b.status==="Completed").length;
+}
+document.getElementById("add").onclick=()=>{
+if(!title.value.trim()||!author.value.trim()){
+alert("Enter book title and author.");
+return;
+}
+books.push({
+title:title.value.trim(),
+author:author.value.trim(),
+status:status.value
+});
+title.value="";
+author.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
