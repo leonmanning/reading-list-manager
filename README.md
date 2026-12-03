@@ -10,3 +10,5 @@ A simple application for managing reading lists.
 
 ## Purpose
 To help users manage their reading progress.
+## Usage
+Add books to your collection and update their reading status.
