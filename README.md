@@ -14,3 +14,6 @@ To help users manage their reading progress.
 Add books to your collection and update their reading status.
 ## Project Goals
 Help readers organize books and monitor reading progress.
+## Key Benefits
+- Better book organization
+- Clear reading records
