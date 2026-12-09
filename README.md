@@ -19,3 +19,5 @@ Help readers organize books and monitor reading progress.
 - Clear reading records
 ## Future Improvements
 - Add book rating options.
+## Usage Tips
+Update book status after completing each book.
