@@ -21,3 +21,5 @@ Help readers organize books and monitor reading progress.
 - Add book rating options.
 ## Usage Tips
 Update book status after completing each book.
+## Maintenance Notes
+Maintain consistent reading status information.
